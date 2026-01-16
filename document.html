@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout Cyberpunk</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* Corpo e fundo animado */
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  font-family: 'Roboto', sans-serif;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(45deg, #0f0c29, #302b63, #24243e, #ff0055, #ff5500);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* Fundo animado de neon */
+body::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(0,255,255,0.15) 0%, transparent 70%), 
+              radial-gradient(circle, rgba(255,0,255,0.1) 0%, transparent 60%);
+  background-repeat: repeat;
+  animation: lightsMove 25s linear infinite;
+  z-index: 0;
+}
+
+@keyframes lightsMove {
+  0% {background-position:0 0, 100% 100%;}
+  50% {background-position:50% 50%, 50% 50%;}
+  100% {background-position:0 0, 100% 100%;}
+}
+
+/* Container central */
+.container {
+  position: relative;
+  z-index: 1;
+  background: rgba(0,0,20,0.85);
+  border-radius: 25px;
+  padding: 50px 40px;
+  max-width: 500px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 80px rgba(0,255,255,0.6);
+  border: 2px solid rgba(0,255,255,0.2);
+  backdrop-filter: blur(5px);
+}
+
+/* Título */
+h1 {
+  color: #00f0ff;
+  font-size: 36px;
+  margin-bottom: 30px;
+  letter-spacing: 1px;
+  text-shadow: 0 0 15px #00f0ff, 0 0 30px #ff00ff;
+}
+
+/* Inputs */
+input {
+  width: 100%;
+  padding: 18px;
+  border-radius: 20px;
+  border: 2px solid rgba(0,255,255,0.3);
+  background: rgba(0,0,20,0.75);
+  color: #fff;
+  font-size: 17px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+}
+
+input:focus {
+  outline: none;
+  border-color: #00f0ff;
+  box-shadow: 0 0 25px rgba(0,255,255,0.7);
+  transform: scale(1.02);
+}
+
+/* Botão épico com hover neon */
+.btn-whatsapp {
+  width: 100%;
+  padding: 22px;
+  font-size: 22px;
+  font-weight: bold;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  background: linear-gradient(270deg, #00f0ff, #ff00ff, #00ff55, #ff0055);
+  background-size: 900% 900%;
+  animation: btnGlow 3s ease infinite;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-shadow: 0 0 12px #fff;
+}
+
+@keyframes btnGlow {
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 0 50px rgba(0,255,255,0.9), 0 0 70px rgba(255,0,255,0.7);
+}
+
+/* Segurança */
+.secure {
+  margin-top: 25px;
+  font-size: 15px;
+  color: #aaffff;
+  text-shadow: 0 0 8px #00f0ff;
+}
+
+/* Partículas de neon (opcional) */
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #0ff;
+  animation: particleMove 15s linear infinite;
+  opacity: 0.7;
+}
+
+@keyframes particleMove {
+  0% {transform: translate(0,0);}
+  100% {transform: translate(100vw,100vh);}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Compra via WhatsApp</h1>
+  <input type="text" id="nome" placeholder="Nome completo">
+  <input type="tel" id="whatsapp" placeholder="WhatsApp">
+  <input type="email" id="email" placeholder="E-mail">
+  
+  <button class="btn-whatsapp" id="btnEnviar">Enviar pedido via WhatsApp</button>
+  
+  <div class="secure">🔒 Pagamento via PIX • Totalmente seguro</div>
+</div>
+
+<script>
+// Função do botão WhatsApp
+document.getElementById("btnEnviar").addEventListener("click", () => {
+    const nome = document.getElementById("nome").value.trim();
+    const whatsapp = document.getElementById("whatsapp").value.trim();
+    const email = document.getElementById("email").value.trim();
+
+    if(!nome || !whatsapp || !email){
+        alert("Por favor, preencha todos os campos!");
+        return;
+    }
+
+    const mensagem = `Olá! Quero realizar a compra via PIX.\nNome: ${nome}\nWhatsApp: ${whatsapp}\nE-mail: ${email}\nChave PIX: SUA_CHAVE_PIX_AQUI`;
+
+    const numero = "5511999999999"; // Seu número com DDI+DDD
+    const url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+
+    window.open(url, "_blank");
+});
+</script>
+
+</body>
+</html>
